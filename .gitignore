@@ -1,0 +1,13 @@
+# Google OAuth credentials — never commit these
+client_secret*.json
+credentials*.json
+token*.json
+*.pem
+*.key
+
+# Environment files
+.env
+.env.*
+
+# OS
+.DS_Store
