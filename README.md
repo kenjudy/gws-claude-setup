@@ -1,4 +1,4 @@
-# GWS Claude Code Setup
+# Google Workspace Claude Code Setup
 
 Google Workspace CLI skill and slash commands for Claude Code.
 
@@ -6,12 +6,22 @@ Google Workspace CLI skill and slash commands for Claude Code.
 
 ## Prerequisites
 
-1. Install the [Google Workspace CLI](https://github.com/googleworkspace/cli)
-2. Authenticate: `gws auth login`
+1. Install the [Google Workspace CLI](https://github.com/googleworkspace/cli):
+   ```bash
+   brew install googleworkspace/tap/gws
+   ```
+2. Authenticate:
+   ```bash
+   gws auth login
+   ```
 
 ## Install
 
+Clone this repo and run the install script:
+
 ```bash
+git clone https://github.com/kenjudy/gws-claude-setup.git
+cd gws-claude-setup
 ./install.sh
 ```
 
@@ -31,34 +41,36 @@ Google Workspace CLI skill and slash commands for Claude Code.
 
 ## Recommended Permission Settings
 
-Add to `~/.claude/settings.json` to auto-approve read-only `gws` commands:
+Add to `~/.claude/settings.json` to auto-approve read-only `gws` commands. If the file doesn't exist yet, create it with the full structure below; otherwise merge the `permissions` block into your existing file:
 
 ```json
-"permissions": {
-  "allow": [
-    "Bash(gws gmail +triage*)",
-    "Bash(gws gmail +read*)",
-    "Bash(gws gmail users messages list*)",
-    "Bash(gws gmail users messages get*)",
-    "Bash(gws gmail users labels*)",
-    "Bash(gws calendar +agenda*)",
-    "Bash(gws calendar events list*)",
-    "Bash(gws calendar events get*)",
-    "Bash(gws calendar calendarList*)",
-    "Bash(gws drive files list*)",
-    "Bash(gws drive files get*)",
-    "Bash(gws drive about*)",
-    "Bash(gws docs documents get*)",
-    "Bash(gws slides presentations get*)",
-    "Bash(gws sheets spreadsheets get*)",
-    "Bash(gws sheets spreadsheets values get*)",
-    "Bash(gws tasks tasklists*)",
-    "Bash(gws tasks tasks list*)",
-    "Bash(gws workflow +standup-report*)",
-    "Bash(gws workflow +weekly-digest*)",
-    "Bash(gws workflow +meeting-prep*)",
-    "Bash(gws schema*)"
-  ]
+{
+  "permissions": {
+    "allow": [
+      "Bash(gws gmail +triage*)",
+      "Bash(gws gmail +read*)",
+      "Bash(gws gmail users messages list*)",
+      "Bash(gws gmail users messages get*)",
+      "Bash(gws gmail users labels*)",
+      "Bash(gws calendar +agenda*)",
+      "Bash(gws calendar events list*)",
+      "Bash(gws calendar events get*)",
+      "Bash(gws calendar calendarList*)",
+      "Bash(gws drive files list*)",
+      "Bash(gws drive files get*)",
+      "Bash(gws drive about*)",
+      "Bash(gws docs documents get*)",
+      "Bash(gws slides presentations get*)",
+      "Bash(gws sheets spreadsheets get*)",
+      "Bash(gws sheets spreadsheets values get*)",
+      "Bash(gws tasks tasklists*)",
+      "Bash(gws tasks tasks list*)",
+      "Bash(gws workflow +standup-report*)",
+      "Bash(gws workflow +weekly-digest*)",
+      "Bash(gws workflow +meeting-prep*)",
+      "Bash(gws schema*)"
+    ]
+  }
 }
 ```
 
